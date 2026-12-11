@@ -894,6 +894,225 @@
         .about-modal-img .img-loading-container.loaded img {
             filter: grayscale(100%) blur(0);
         }
+
+        /* --- 功能增強樣式（延續原版極簡黑白風格） --- */
+        .modal-scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: #ffffff;
+            z-index: 1010;
+            pointer-events: none;
+            transition: width 0.08s linear;
+        }
+
+        .modal-img-wrapper {
+            cursor: zoom-in;
+        }
+
+        .modal-toc {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #262626;
+        }
+
+        .modal-toc-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            color: var(--text-grey);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .modal-toc-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .modal-toc-btn {
+            background: #1c1c1c;
+            border: 1px solid #303030;
+            color: #cccccc;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Noto Sans TC', 'Roboto', sans-serif;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            text-align: left;
+        }
+
+        .modal-toc-btn:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+            background: #262626;
+        }
+
+        .stage-section-anchor {
+            scroll-margin-top: 24px;
+        }
+
+        .share-btn {
+            display: inline-block;
+            border: 1px solid #444;
+            background: transparent;
+            color: #bbb;
+            padding: 12px 24px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            width: 100%;
+            text-align: center;
+            cursor: pointer;
+            transition: color 0.25s, border-color 0.25s, background 0.25s;
+            margin-bottom: 12px;
+        }
+
+        .share-btn:hover {
+            border-color: #fff;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-email-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-email-btn {
+            background: none;
+            border: 1px solid #444;
+            color: #999;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            padding: 2px 7px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .copy-email-btn:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        /* 全螢幕大圖燈箱 (Lightbox) */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 64px;
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+
+        .lightbox-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            user-select: none;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 64px;
+            background: rgba(20, 20, 20, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            padding: 0;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: #fff;
+        }
+
+        .lightbox-nav.prev {
+            left: 16px;
+        }
+
+        .lightbox-nav.next {
+            right: 16px;
+        }
+
+        .lightbox-nav svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .lightbox-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: #ccc;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #333;
+            padding: 5px 14px;
+            border-radius: 3px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%) translateY(14px);
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 9px 18px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-overlay {
+                padding: 48px 14px;
+            }
+        }
     </style>
 </head>
 
@@ -927,13 +1146,13 @@
     <div class="filter-section" id="works">
         <button class="filter-btn about-btn" onclick="openAboutModal()">ABOUT</button>
         <span class="separator">/</span>
-        <button class="filter-btn active" onclick="filterProjects('all')">ALL</button>
-        <button class="filter-btn" onclick="filterProjects('work')">WORK</button>
-        <button class="filter-btn" onclick="filterProjects('3d')">3D ART</button>
-        <button class="filter-btn" onclick="filterProjects('storyboard')">STORYBOARD</button>
-        <button class="filter-btn" onclick="filterProjects('character')">CHARACTER</button>
-        <button class="filter-btn" onclick="filterProjects('scene')">SCENE</button>
-        <button class="filter-btn" onclick="filterProjects('illustration')">ILLUSTRATION</button>
+        <button class="filter-btn active" data-filter="all" onclick="filterProjects('all', this)">ALL</button>
+        <button class="filter-btn" data-filter="work" onclick="filterProjects('work', this)">WORK</button>
+        <button class="filter-btn" data-filter="3d" onclick="filterProjects('3d', this)">3D ART</button>
+        <button class="filter-btn" data-filter="storyboard" onclick="filterProjects('storyboard', this)">STORYBOARD</button>
+        <button class="filter-btn" data-filter="character" onclick="filterProjects('character', this)">CHARACTER</button>
+        <button class="filter-btn" data-filter="scene" onclick="filterProjects('scene', this)">SCENE</button>
+        <button class="filter-btn" data-filter="illustration" onclick="filterProjects('illustration', this)">ILLUSTRATION</button>
     </div>
 
     <main class="gallery-grid" id="galleryContainer"></main>
@@ -969,13 +1188,17 @@
                         </svg></a>
                 </div>
                 <div class="contact-label">Contact.</div>
-                <a href="mailto:ft60315@gmail.com" class="contact-info">ft60315@gmail.com</a>
+                <div class="contact-email-row">
+                    <a href="mailto:ft60315@gmail.com" class="contact-info">ft60315@gmail.com</a>
+                    <button type="button" class="copy-email-btn" onclick="copyText('ft60315@gmail.com', 'email')" title="複製 Email">COPY</button>
+                </div>
                 <div class="contact-info">+886-9-0618-2941</div>
             </div>
         </div>
     </footer>
 
     <div class="modal-overlay" id="projectModal">
+        <div class="modal-scroll-progress" id="modalScrollProgress"></div>
         <button class="close-btn" onclick="closeModal()" title="關閉 (Esc)">×</button>
         <button class="modal-nav-btn prev-btn" id="modalPrevBtn" onclick="navigateProject(-1)" title="上一個作品 (←)">
             <svg viewBox="0 0 24 24">
@@ -991,6 +1214,20 @@
             <div id="modalBody"></div>
         </div>
     </div>
+
+    <div class="lightbox-overlay" id="imageLightbox" aria-hidden="true">
+        <button type="button" class="close-btn" onclick="closeLightbox()" title="關閉大圖 (Esc)">×</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" onclick="stepLightbox(-1)" title="上一張 (←)">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="Full resolution preview">
+        <button type="button" class="lightbox-nav next" id="lightboxNext" onclick="stepLightbox(1)" title="下一張 (→)">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
         /* Category Sorting Order */
@@ -1098,6 +1335,10 @@
                 aboutSkillsLabel: "SOFTWARE SKILLS:",
                 contactMeBtn: "CONTACT ME",
                 watchVideoBtn: "WATCH FULL VIDEO",
+                shareLinkBtn: "COPY PROJECT LINK / 複製作品連結",
+                copiedLinkToast: "已複製作品連結",
+                copiedEmailToast: "已複製 Email：ft60315@gmail.com",
+                tocTitle: "章節快速跳轉",
                 categoryLabel: "CATEGORY",
                 toolsLabel: "TOOLS"
             },
@@ -1121,6 +1362,10 @@ Selected Projects
                 aboutSkillsLabel: "SOFTWARE SKILLS:",
                 contactMeBtn: "CONTACT ME",
                 watchVideoBtn: "WATCH FULL VIDEO",
+                shareLinkBtn: "COPY PROJECT LINK",
+                copiedLinkToast: "Project link copied",
+                copiedEmailToast: "Email copied: ft60315@gmail.com",
+                tocTitle: "JUMP TO SECTION",
                 categoryLabel: "CATEGORY",
                 toolsLabel: "TOOLS"
             }
@@ -1788,9 +2033,58 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
         const modalBody = document.getElementById('modalBody');
         const modalPrevBtn = document.getElementById('modalPrevBtn');
         const modalNextBtn = document.getElementById('modalNextBtn');
+        const modalScrollProgress = document.getElementById('modalScrollProgress');
+
+        const lightbox = document.getElementById('imageLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const toastEl = document.getElementById('toast');
 
         let currentFilteredProjects = [];
         let currentProjectIndex = -1;
+        let currentLightboxImages = [];
+        let currentLightboxIndex = 0;
+        let toastTimer = null;
+
+        // 為每個作品分配穩定的分享代碼 (供網址 #work/p1 使用)
+        projects.forEach((p, idx) => {
+            p._slug = `p${idx + 1}`;
+        });
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function showToast(message) {
+            if (!toastEl) return;
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        }
+
+        function copyText(text, type) {
+            const t = uiTranslations[currentLang];
+            const msg = type === 'email' ? t.copiedEmailToast : t.copiedLinkToast;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+            } else {
+                fallbackCopy(text, msg);
+            }
+        }
+
+        function fallbackCopy(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+            document.body.removeChild(ta);
+        }
 
         function getProjectTitle(project) {
             return (currentLang === 'en' && project.titleEn) ? project.titleEn : project.title;
@@ -1821,9 +2115,9 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             // 若彈窗開啟中，同步更新彈窗語言
             if (modal.style.display === 'block') {
                 if (isAboutModalOpen) {
-                    openAboutModal();
+                    openAboutModal(false);
                 } else if (currentProjectIndex !== -1 && currentFilteredProjects[currentProjectIndex]) {
-                    openModal(currentFilteredProjects[currentProjectIndex], currentProjectIndex);
+                    openModal(currentFilteredProjects[currentProjectIndex], currentProjectIndex, false);
                 }
             }
         }
@@ -1872,10 +2166,8 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                 // 判斷圖片優先順序
                 let preloadAttrs = '';
                 if (index < 4) {
-                    // 【第二優先級】首屏可見範圍 (前 4 張專案)：優先下載
                     preloadAttrs = 'fetchpriority="high" loading="eager"';
                 } else {
-                    // 【第三優先級】非首屏需滾動內容：延遲下載
                     preloadAttrs = 'fetchpriority="low" loading="lazy"';
                 }
 
@@ -1887,10 +2179,9 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                         mediaContent = `<video src="${project.videoFile}" ${posterAttr} autoplay muted loop playsinline preload="metadata"></video>`;
                     }
                     else {
-                        mediaContent = `<video src="${project.videoFile}" ${posterAttr} muted loop playsinline preload="none"></video>`;
+                        mediaContent = `<video src="${project.videoFile}" ${posterAttr} muted loop playsinline preload="metadata"></video>`;
                     }
                 } else if (project.imageFile) {
-                    // 套用毛玻璃 Loading 結構與優先順序
                     mediaContent = `
                     <div class="img-loading-container" style="height: 100%;">
                         <div class="blur-placeholder frosted-glass"></div>
@@ -1917,10 +2208,11 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                         video.muted = false;
                         if (video.preload === 'none') { video.preload = 'auto'; }
                         var p = video.play();
-                        if (p !== undefined) { p.catch(e => { video.muted = true; video.play(); }); }
+                        if (p !== undefined) { p.catch(e => { video.muted = true; video.play().catch(() => {}); }); }
                     });
                     card.addEventListener('mouseleave', () => {
-                        video.pause(); video.load();
+                        video.pause();
+                        video.currentTime = 0;
                     });
                 }
 
@@ -1928,9 +2220,8 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             });
         }
 
-        function openModal(project, index) {
+        function openModal(project, index, pushHash = true) {
             isAboutModalOpen = false;
-            // 停止先前彈窗內播放中的影片
             const oldVideos = modalBody.querySelectorAll('video');
             oldVideos.forEach(v => v.pause());
 
@@ -1938,6 +2229,10 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                 currentProjectIndex = index;
             } else {
                 currentProjectIndex = currentFilteredProjects.indexOf(project);
+            }
+
+            if (pushHash && project._slug) {
+                history.replaceState(null, '', `#work/${project._slug}`);
             }
 
             modalContainer.classList.add('project-modal-mode');
@@ -1949,12 +2244,19 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                 modalNextBtn.style.display = 'none';
             }
 
+            const lightboxUrls = [];
+            const tocItems = [];
+            let sectionCounter = 0;
+
             const contentHtml = project.images.map((file, idx) => {
                 if (file.startsWith('## ')) {
+                    sectionCounter += 1;
+                    const secId = `stage-sec-${sectionCounter}`;
                     const rawHeading = file.slice(3).trim();
                     const parts = rawHeading.split(' / ');
                     const headingText = (currentLang === 'en' && parts[1]) ? parts[1] : parts[0];
-                    return `<div class="modal-content-subtitle" style="margin: 36px 0 16px 0;">${headingText}</div>`;
+                    tocItems.push({ id: secId, label: headingText });
+                    return `<div class="modal-content-subtitle stage-section-anchor" id="${secId}" style="margin: 36px 0 16px 0;">${headingText}</div>`;
                 } else if (file.toLowerCase().endsWith('.mp4')) {
                     if (file.toLowerCase().includes('loop')) {
                         return `<video src="${file}" autoplay muted loop playsinline></video>`;
@@ -1962,10 +2264,11 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                         return `<video src="${file}" controls playsinline loop preload="metadata"></video>`;
                     }
                 } else {
-                    // 彈窗內圖片全部設為 eager 載入，避免在固定滾動容器中因 lazy 導致後續圖片不顯示
+                    const lbIdx = lightboxUrls.length;
+                    lightboxUrls.push(file);
                     const preloadAttrs = idx === 0 ? 'fetchpriority="high" loading="eager"' : 'fetchpriority="low" loading="eager"';
                     return `
-                    <div class="img-loading-container modal-img-wrapper">
+                    <div class="img-loading-container modal-img-wrapper" onclick="openLightbox(${lbIdx})" title="點擊放大檢視">
                         <div class="blur-placeholder frosted-glass"></div>
                         <img src="${file}" ${preloadAttrs} onload="this.closest('.img-loading-container').classList.add('loaded')">
                     </div>
@@ -1973,7 +2276,18 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                 }
             }).join('');
 
+            currentLightboxImages = lightboxUrls;
+
             const t = uiTranslations[currentLang];
+            const tocHtml = tocItems.length > 1
+                ? `<div class="modal-toc">
+                        <div class="modal-toc-title">${t.tocTitle}</div>
+                        <div class="modal-toc-list">
+                            ${tocItems.map(item => `<button type="button" class="modal-toc-btn" onclick="scrollToStageSection('${item.id}')">${item.label}</button>`).join('')}
+                        </div>
+                   </div>`
+                : '';
+
             let buttonHtml = '';
             if (project.youtubeLink && project.youtubeLink !== "" && project.youtubeLink !== "#") {
                 buttonHtml = `<a href="${project.youtubeLink}" target="_blank" class="yt-btn">${t.watchVideoBtn}</a>`;
@@ -1986,6 +2300,7 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             const displayTitle = getProjectTitle(project);
             let processedDescription = getProjectDescription(project);
             processedDescription = processedDescription.replace(/^##\s+(.+)$/gm, '<div class="modal-content-subtitle">$1</div>');
+            const shareUrl = `${window.location.href.split('#')[0]}#work/${project._slug}`;
 
             modalBody.innerHTML = `
             <div class="artstation-layout">
@@ -1998,16 +2313,31 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
                         <span>${t.categoryLabel}: ${typeLabel}</span>
                         <span>${t.toolsLabel}: ${project.software || 'N/A'}</span>
                     </div>
+                    ${tocHtml}
                     <div class="modal-content-body">${processedDescription}</div>
                     ${buttonHtml}
+                    <button type="button" class="share-btn" id="shareProjectBtn">${t.shareLinkBtn}</button>
                 </aside>
             </div>
         `;
 
+            const shareBtn = document.getElementById('shareProjectBtn');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', () => copyText(shareUrl, 'link'));
+            }
+
             modal.scrollTop = 0;
+            if (modalScrollProgress) modalScrollProgress.style.width = '0%';
             modal.style.display = 'block';
             setTimeout(() => { modal.style.opacity = '1'; }, 10);
             document.body.style.overflow = 'hidden';
+        }
+
+        function scrollToStageSection(secId) {
+            const target = document.getElementById(secId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         function navigateProject(direction) {
@@ -2016,7 +2346,72 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             openModal(currentFilteredProjects[nextIndex], nextIndex);
         }
 
+        /* 彈窗捲動進度條 */
+        modal.addEventListener('scroll', () => {
+            if (!modalScrollProgress) return;
+            const maxScroll = modal.scrollHeight - modal.clientHeight;
+            const pct = maxScroll > 0 ? Math.min(100, (modal.scrollTop / maxScroll) * 100) : 0;
+            modalScrollProgress.style.width = pct + '%';
+        }, { passive: true });
+
+        /* 手機版左右滑動切換作品 */
+        let touchStartX = 0;
+        let touchStartY = 0;
+        modal.addEventListener('touchstart', (e) => {
+            if (lightbox.classList.contains('open')) return;
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        modal.addEventListener('touchend', (e) => {
+            if (lightbox.classList.contains('open') || isAboutModalOpen || currentProjectIndex === -1) return;
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+                navigateProject(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        /* 全螢幕大圖燈箱 (Lightbox) */
+        function openLightbox(idx) {
+            if (!currentLightboxImages.length) return;
+            currentLightboxIndex = (idx + currentLightboxImages.length) % currentLightboxImages.length;
+            updateLightboxView();
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function updateLightboxView() {
+            lightboxImg.src = currentLightboxImages[currentLightboxIndex];
+            const total = currentLightboxImages.length;
+            lightboxCounter.textContent = `${pad2(currentLightboxIndex + 1)} / ${pad2(total)}`;
+            lightboxPrev.style.display = total > 1 ? 'inline-flex' : 'none';
+            lightboxNext.style.display = total > 1 ? 'inline-flex' : 'none';
+        }
+
+        function stepLightbox(dir) {
+            if (currentLightboxImages.length <= 1) return;
+            currentLightboxIndex = (currentLightboxIndex + dir + currentLightboxImages.length) % currentLightboxImages.length;
+            updateLightboxView();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lightboxImg.src = '';
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
         document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('open')) {
+                if (e.key === 'Escape') { closeLightbox(); return; }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); return; }
+                if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); return; }
+                return;
+            }
             if (modal.style.display !== 'block') return;
             if (e.key === 'Escape') {
                 closeModal();
@@ -2029,12 +2424,16 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             }
         });
 
-        function openAboutModal() {
+        function openAboutModal(pushHash = true) {
             isAboutModalOpen = true;
             currentProjectIndex = -1;
             modalContainer.classList.remove('project-modal-mode');
             modalPrevBtn.style.display = 'none';
             modalNextBtn.style.display = 'none';
+
+            if (pushHash) {
+                history.replaceState(null, '', '#about');
+            }
 
             const t = uiTranslations[currentLang];
 
@@ -2062,13 +2461,14 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             </div>
         `;
             modal.scrollTop = 0;
+            if (modalScrollProgress) modalScrollProgress.style.width = '0%';
             modal.style.display = 'block';
             setTimeout(() => { modal.style.opacity = '1'; }, 10);
             document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
-            // ★ V7.7: Force Pause
+            closeLightbox();
             const videos = modalBody.querySelectorAll('video');
             videos.forEach(v => v.pause());
 
@@ -2076,6 +2476,10 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             currentProjectIndex = -1;
             modalPrevBtn.style.display = 'none';
             modalNextBtn.style.display = 'none';
+
+            if (window.location.hash.startsWith('#work/') || window.location.hash === '#about') {
+                history.replaceState(null, '', window.location.href.split('#')[0]);
+            }
 
             modal.style.opacity = '0';
             setTimeout(() => {
@@ -2086,12 +2490,29 @@ A string of serial murders targeting androids begins at a snow-mountain laborato
             }, 300);
         }
 
-        function filterProjects(type) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            if (event.target.classList.contains('filter-btn') && !event.target.classList.contains('about-btn')) { event.target.classList.add('active'); }
+        function filterProjects(type, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.classList.contains('about-btn')) return;
+                btn.classList.toggle('active', btnEl ? btn === btnEl : btn.getAttribute('data-filter') === type);
+            });
             renderProjects(type);
         }
+
+        function handleInitialHash() {
+            const hash = window.location.hash;
+            if (hash === '#about') {
+                openAboutModal(false);
+            } else if (hash.startsWith('#work/')) {
+                const slug = hash.slice(6);
+                const idx = currentFilteredProjects.findIndex(p => p._slug === slug);
+                if (idx !== -1) {
+                    openModal(currentFilteredProjects[idx], idx, false);
+                }
+            }
+        }
+
         renderProjects('all');
+        handleInitialHash();
     </script>
 
 </body>
