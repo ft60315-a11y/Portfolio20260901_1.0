@@ -42,7 +42,7 @@
 
         html {
             scroll-behavior: smooth;
-            background-color: var(--win-desktop);
+            background-color: #245edb;
         }
 
         body {
@@ -50,9 +50,12 @@
             font-size: 13px;
             margin: 0;
             padding: 18px 24px 56px 24px;
-            background-color: var(--win-desktop);
-            background-image: radial-gradient(var(--win-desktop-dot) 1px, transparent 0);
-            background-size: 16px 16px;
+            background-color: #245edb;
+            background-image: url('Background/win_bliss_bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             color: var(--win-text);
             overflow-x: hidden;
             display: flex;
@@ -876,7 +879,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 64, 64, 0.72);
+            background: rgba(15, 45, 95, 0.72);
+            backdrop-filter: blur(2px);
             z-index: 1000;
             display: none;
             opacity: 0;
