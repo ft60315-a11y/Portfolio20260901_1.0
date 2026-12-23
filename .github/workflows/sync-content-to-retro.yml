@@ -1,0 +1,54 @@
+name: Sync Portfolio Content to retro-windows
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'projects-data.js'
+      - '3D/**'
+      - 'Background/**'
+      - 'CHARACTER/**'
+      - 'FACE/**'
+      - 'illustration/**'
+      - 'scene/**'
+      - 'storyboard/**'
+      - 'work/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout retro-windows branch
+        uses: actions/checkout@v4
+        with:
+          ref: retro-windows
+          fetch-depth: 0
+
+      - name: Fetch main branch
+        run: git fetch origin main
+
+      - name: Sync projects-data.js and media folders only (keep index.html untouched)
+        run: |
+          git checkout origin/main -- projects-data.js
+          for dir in 3D Background CHARACTER FACE illustration scene storyboard work; do
+            if git ls-tree -d --name-only origin/main | grep -qx "$dir"; then
+              git checkout origin/main -- "$dir"
+            fi
+          done
+
+      - name: Commit and push synced content if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            git add projects-data.js 3D Background CHARACTER FACE illustration scene storyboard work
+            git commit -m "chore: 自动同步 main 分支作品内容 (保留复古风格)"
+            git push origin retro-windows
+          else
+            echo "No content changes to sync."
+          fi
